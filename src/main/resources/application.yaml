@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: metro_grade
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/seoul_metro_db
+    username: comdasal
+    password: password123
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    database-platform: org.hibernate.spatial.dialect.postgis.PostgisDialect
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
