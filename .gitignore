@@ -42,3 +42,7 @@ Thumbs.db
 
 *.xlsx
 *.xls
+
+/uploads/
+/postgres_data/
+/output/
