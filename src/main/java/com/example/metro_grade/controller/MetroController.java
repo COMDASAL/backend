@@ -6,6 +6,7 @@ import java.util.UUID;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -98,5 +99,18 @@ public class MetroController {
 		);
 
 		return ResponseEntity.ok(new ResultResponse(true, mockData));
+	}
+
+	@GetMapping("/analyze/report/download")
+	public ResponseEntity<byte[]> downloadReport(@RequestParam("sessionId") String sessionId) {
+		// Service 호출
+		byte[] dummyExcelContent = "mock 엑셀 데이터".getBytes();
+		HttpHeaders headers = new HttpHeaders();
+		headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+		headers.setContentDispositionFormData("attachment", "station_ranking_result.xlsx");
+
+		return ResponseEntity.ok()
+			.headers(headers)
+			.body(dummyExcelContent);
 	}
 }
