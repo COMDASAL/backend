@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
+import com.example.metro_grade.application.dto.ResultResponse;
 import com.example.metro_grade.application.dto.UploadResponse;
 import com.example.metro_grade.application.dto.ValidateResponse;
 
@@ -79,5 +80,23 @@ public class MetroController {
 		});
 		executor.shutdown();
 		return emitter;
+	}
+
+	@GetMapping("/analyze/result")
+	public ResponseEntity<ResultResponse> getResult(@RequestParam("sessionId") String sessionId) {
+		// Service 호출
+
+		// Mock data 하드코딩
+		List<ResultResponse.Factor> factors1 = List.of(
+			new ResultResponse.Factor("일평균 승하차 높음", 1.7),
+			new ResultResponse.Factor("외국인 응대 비중 높음", 0.3)
+		);
+
+		List<ResultResponse.StationResult> mockData = List.of(
+			new ResultResponse.StationResult("1", 1, "명동", "4호선", 100.0, "정규", factors1),
+			new ResultResponse.StationResult("2", 2, "서울", "1호선", 99.28, "정규", factors1)
+		);
+
+		return ResponseEntity.ok(new ResultResponse(true, mockData));
 	}
 }
