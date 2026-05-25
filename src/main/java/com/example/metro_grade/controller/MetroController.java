@@ -94,8 +94,8 @@ public class MetroController {
 		);
 
 		List<ResultResponse.StationResult> mockData = List.of(
-			new ResultResponse.StationResult("1", 1, "명동", "4호선", 100.0, "정규", factors1),
-			new ResultResponse.StationResult("2", 2, "서울", "1호선", 99.28, "정규", factors1)
+			new ResultResponse.StationResult("1", 1, "명동(4호선)", "4", 100.0, "정규", factors1),
+			new ResultResponse.StationResult("2", 2, "서울(1호선)", "1", 99.28, "정규", factors1)
 		);
 
 		return ResponseEntity.ok(new ResultResponse(true, mockData));
