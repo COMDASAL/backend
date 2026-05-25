@@ -1,6 +1,7 @@
 package com.example.metro_grade.controller;
 
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 import org.springframework.http.ResponseEntity;
@@ -43,5 +44,11 @@ public class MetroController {
 		);
 
 		return ResponseEntity.ok(new ValidateResponse(true, new ValidateResponse.Data(items)));
+	}
+
+	@PostMapping("/analyze/start")
+	public ResponseEntity<?> startAnalyze(@RequestParam("sessionId") String sessionId) {
+		// Service
+		return ResponseEntity.ok(Map.of("success", true));
 	}
 }
